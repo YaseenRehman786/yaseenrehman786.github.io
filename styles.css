@@ -44,7 +44,8 @@ img { display: block; max-width: 100%; width: 100%; height: auto; }
 .paper.with-media { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 26px; align-items: center; }
 .paper-media video { display: block; }
 .paper .paper-authors { margin-bottom: 3px; }
-.paper .resource-links { margin: 10px 0 0; }
+.paper .resource-links { margin: 3px 0 0; }
+.paper .paper-summary { margin-top: 10px; }
 .paper-media img, .paper-media video { width: 180px; height: 160px; object-fit: contain; }
 .background { margin-top: 45px; }
 .background > div + div { margin-top: 38px; }
