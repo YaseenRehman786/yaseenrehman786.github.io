@@ -1,6 +1,7 @@
-// Start lightweight previews only near the viewport; keep stills without JavaScript.
+// Start previews only near the viewport; respect reduced motion and keep stills without JavaScript.
 (() => {
   const images = [...document.querySelectorAll('img[data-animated-src]')];
+  const videos = [...document.querySelectorAll('video[data-preview-video]')];
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const visible = new Set();
 
@@ -10,9 +11,16 @@
         ? image.dataset.animatedSrc : image.dataset.stillSrc;
       if (image.getAttribute('src') !== source) image.src = source;
     });
+    videos.forEach((video) => {
+      if (!reducedMotion.matches && visible.has(video)) {
+        if (video.paused) video.play().catch(() => {});
+      } else {
+        video.pause();
+      }
+    });
   };
 
-  if (!images.length || !('IntersectionObserver' in window)) return;
+  if (!(images.length + videos.length) || !('IntersectionObserver' in window)) return;
   reducedMotion.addEventListener('change', update);
   const observer = new IntersectionObserver((entries) => {
     entries.forEach(({ target, isIntersecting }) => {
@@ -21,6 +29,6 @@
     });
     update();
   }, { rootMargin: '120px' });
-  images.forEach((image) => observer.observe(image));
+  [...images, ...videos].forEach((preview) => observer.observe(preview));
   update();
 })();
